@@ -412,7 +412,7 @@ function month(m){
   let ban='';
   if(wids.length&&ds[0].opt){ban=`<b>${ds[0].wk}${I(wkB(ds[0]))}</b><span class="optag" style="margin:0">选做活动 · 非必做 ${I('Aktiviti pilihan · Tidak wajib')}</span><span class="chip">来自全年计划第 ${wids.map(i=>i+1).join('、')} 周${I('Daripada Minggu '+wids.map(i=>i+1).join(', '))}</span>`;}
   else if(wids.length){ban=wids.map(id=>{const x=ds.find(y=>y.wid===id);return `<b>${x.wk}${I(wkB(x))}</b>${x.opt?`<span class="chip">来自第${x.from}周${I('Daripada Minggu '+x.from)}</span>`:''}<span class="chip el">${x.el}${I(x.bel)}</span><span class="chip ni">${x.ni}${I(x.bni)}</span>`}).join(' &nbsp; ');}
-  else ban=`<b>本周${I('Minggu ini')}</b><span class="chip">没有品格活动${I('Tiada aktiviti')}</span>`;
+  else{const hs=[...new Set(w.days.filter(Boolean).map(d=>(DATA.hol[key(m,d)]||['假期','Cuti']).join('|')))].map(s=>s.split('|'));ban=`<b>假期${I('Cuti')}</b>${hs.map(h=>`<span class="chip">${h[0]}${I(h[1])}</span>`).join('')}<span class="chip">没有品格活动${I('Tiada aktiviti')}</span>`;}
   html+=`<div class="paper week"><div class="wban">${ban}</div><div class="cal">${w.days.map((d,i)=>{
     if(!d)return '<div class="day empty"></div>';
     const k=key(m,d),xs=DATA.days[k],x=xs&&xs[0],t=k===TODAY?' today':'';
